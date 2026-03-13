@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11В Анги - Портал</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+margin:0;
+background:linear-gradient(135deg,#0f172a,#020617);
+color:white;
+}
+
+/* LOGIN */
+
+#loginPage{
+display:flex;
+height:100vh;
+justify-content:center;
+align-items:center;
+}
+
+.loginBox{
+background:#1e293b;
+padding:40px;
+border-radius:12px;
+text-align:center;
+width:320px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+}
+
+button{
+padding:10px 20px;
+background:#38bdf8;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+/* DASHBOARD */
+
+#dashboard{
+display:none;
+padding:30px;
+text-align:center;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+margin-top:30px;
+}
+
+td,th{
+border:1px solid white;
+padding:8px 14px;
+}
+
+th{
+background:#1e293b;
+}
+
+.day{
+background:#334155;
+font-weight:bold;
+}
+
+.logout{
+margin-top:30px;
+background:#ef4444;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+<div class="loginBox">
+
+<h2>11В Анги - Нэвтрэх</h2>
+
+<input id="username" placeholder="Нэвтрэх нэр">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Нэвтрэх</button>
+
+<p id="error" style="color:red"></p>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard">
+
+<h1 id="welcome"></h1>
+
+<h2>Welcome 11v</h2>
+
+<h3>Хичээлийн хуваарь</h3>
+
+<table>
+
+<tr>
+<th>Гараг</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+
+<tr>
+<td class="day">Даваа</td>
+<td>Монгол хэл</td>
+<td>Уран зохиол</td>
+<td>Англи хэл</td>
+<td>Англи хэл</td>
+<td>Биологи</td>
+<td>Биологи</td>
+<td>Математик</td>
+<td>Цахим нийгэм / Ёс зүй</td>
+</tr>
+
+<tr>
+<td class="day">Мягмар</td>
+<td>Эрүүл мэнд</td>
+<td>Математик</td>
+<td>Дизайн</td>
+<td>Дизайн</td>
+<td>Монгол бичиг</td>
+<td>Монгол бичиг</td>
+<td>Мэдээлэл технологи</td>
+<td></td>
+</tr>
+
+<tr>
+<td class="day">Лхагва</td>
+<td>Газарзүй</td>
+<td>Газарзүй</td>
+<td>Математик</td>
+<td>Математик</td>
+<td>Биеийн тамир</td>
+<td>Биеийн тамир</td>
+<td>Нийгэм (сонгон)</td>
+<td>Математик (цахим)</td>
+</tr>
+
+<tr>
+<td class="day">Пүрэв</td>
+<td>Нийгэм</td>
+<td>Нийгэм</td>
+<td>Түүх</td>
+<td>Иргэний ёс</td>
+<td>Физик</td>
+<td>Физик</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td class="day">Баасан</td>
+<td>Хими</td>
+<td>Хими</td>
+<td>Англи хэл</td>
+<td>Англи хэл</td>
+<td>Монгол хэл (сонгон)</td>
+<td>Монгол хэл (сонгон)</td>
+<td>Цахим Англи хэл</td>
+<td></td>
+</tr>
+
+</table>
+
+<br>
+
+<button class="logout" onclick="logout()">Гарах</button>
+
+</div>
+
+<script>
+
+/* ХЭРЭГЛЭГЧИД */
+
+const users = [
+"С. Лхам",
+"Азбаяр",
+"Аззаяа",
+"Алтаншагай",
+"Алунгоо",
+"Амаржаргал",
+"Амин-Эрдэнэ",
+"Анударь",
+"Анударь",
+"Анхбат",
+"Баттулга",
+"Батцэцэг",
+"Даваажаргал",
+"Дэмбэрэл",
+"Ирмүүн",
+"Лхагважаргал",
+"Мөнхбилэг",
+"Мөнхзаяа",
+"Мөнхжин",
+"Мөнххүслэн",
+"Мөнхдэлгэр",
+"Насандэлгэр",
+"Мөнхчимэг",
+"Номин",
+"Номингоо",
+"Номин-Эрдэнэ",
+"Номин-Эрдэнэ",
+"Одонтунгалаг",
+"Оюунболор",
+"Сайханбаяр",
+"Санчирмаа",
+"Соёмбо",
+"Төгсбилгүүн",
+"Тэргэлсаран",
+"Халиун",
+"Халиун",
+"Халиун",
+"Ханхүслэн",
+"Хувьтөгөлдөр",
+"Чингүүн",
+"Чингүүн",
+"Чингүүн",
+"Эгшиг",
+"Энхболор",
+"Энхзаяа",
+"Энхмөнх",
+"Энххүслэн",
+"Эрхлэн",
+"Эрххулан",
+"Өсөхбаяр",
+"Золбаяр",
+"Уранзаяа",
+"Хулан"
+]
+
+function login(){
+
+let u=document.getElementById("username").value
+let p=document.getElementById("password").value
+
+if(users.includes(u) && p==="1234"){
+
+localStorage.setItem("name",u)
+
+document.getElementById("loginPage").style.display="none"
+document.getElementById("dashboard").style.display="block"
+
+document.getElementById("welcome").innerText="Сайн байна уу эрхэм "+u
+
+}else{
+
+document.getElementById("error").innerText="Нэр эсвэл password буруу"
+
+}
+
+}
+
+function logout(){
+
+location.reload()
+
+}
+
+</script>
+
+</body>
+</html>
